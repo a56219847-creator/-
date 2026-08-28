@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d6b68">
+<meta name="description" content="راهنمای کامل ربات پاسبان؛ مدیریت حرفه‌ای و ایرانی گروه">
+<title>پاسبان | راهنمای مدیریت گروه</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#f7f0df; --paper:#fffaf0; --ink:#26312f; --muted:#69736f;
+  --teal:#0d6b68; --teal2:#124f4d; --gold:#b8862b; --gold2:#d8b15a;
+  --red:#a94442; --line:rgba(13,107,104,.14);
+  --shadow:0 18px 50px rgba(44,49,39,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%,rgba(184,134,43,.10),transparent 28%),
+    radial-gradient(circle at 90% 80%,rgba(13,107,104,.09),transparent 30%),
+    var(--bg);
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;
+  background-image:
+    linear-gradient(45deg,transparent 46%,rgba(184,134,43,.12) 47%,rgba(184,134,43,.12) 53%,transparent 54%),
+    linear-gradient(-45deg,transparent 46%,rgba(13,107,104,.08) 47%,rgba(13,107,104,.08) 53%,transparent 54%);
+  background-size:44px 44px;mask-image:linear-gradient(to bottom,#000,transparent 85%);
+}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+.container{width:min(1180px,92%);margin:auto}
+
+/* Splash Screen */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+#splash.hide {
+  opacity: 0;
+  transform: scale(1.08);
+  pointer-events: none;
+}
+#splash .avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--gold2);
+  box-shadow: 0 12px 40px rgba(13,107,104,.25);
+  transition: transform 1s ease;
+}
+#splash .avatar.zoom {
+  transform: scale(1.4);
+}
+#splash .text-line {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--teal2);
+  min-height: 3.2rem;
+  text-align: center;
+  padding: 0 20px;
+  direction: ltr;
+}
+#splash .text-line .cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: var(--gold);
+  margin-right: 2px;
+  animation: blink 0.7s step-end infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:50;background:rgba(255,250,240,.88);
+  backdrop-filter:blur(16px);border-bottom:1px solid var(--line)
+}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.logo{
+  width:46px;height:46px;border-radius:14px;background:var(--teal);color:#fff;
+  display:grid;place-items:center;font-size:24px;box-shadow:0 8px 20px rgba(13,107,104,.2)
+}
+.brand span small{display:block;color:var(--gold);font-size:11px;margin-top:-2px}
+nav{display:flex;gap:8px}
+nav a{padding:10px 13px;border-radius:10px;color:#4d5b57;font-size:14px}
+nav a:hover{background:#eef5f2;color:var(--teal)}
+.menu{display:none;background:none;border:0;font-size:25px;color:var(--teal)}
+
+/* Hero */
+.hero{padding:76px 0 48px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:45px;align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid rgba(184,134,43,.3);
+  background:rgba(255,250,240,.8);border-radius:999px;color:var(--gold);font-size:13px
+}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.1;margin:20px 0 14px;color:var(--teal2);letter-spacing:-2px}
+h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:17px;line-height:2;color:var(--muted);max-width:650px}
+.hero-features {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--teal);
+  background: rgba(255,250,240,.8);
+  padding: 10px 20px;
+  border-radius: 40px;
+  border: 1px solid var(--line);
+  display: inline-flex;
+}
+.hero-features .divider {
+  color: var(--gold2);
+  font-size: 20px;
+}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{border:0;border-radius:13px;padding:13px 20px;cursor:pointer;font-weight:700}
+.btn.primary{background:var(--teal);color:white;box-shadow:0 10px 25px rgba(13,107,104,.2)}
+.btn.secondary{background:var(--paper);border:1px solid var(--line);color:var(--teal)}
+
+/* Hero Art - فقط عکس، بدون رنگ و هندسه */
+.hero-art{
+  min-height:350px;
+  border-radius:34px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  background:transparent;
+}
+.hero-art img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:34px;
+  max-height:350px;
+}
+
+/* Layout */
+.section{padding:55px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.section-head h2{margin:0;color:var(--teal2);font-size:30px}
+.section-head p{margin:6px 0 0;color:var(--muted)}
+.search{
+  width:min(390px,100%);padding:14px 17px;border:1px solid var(--line);outline:0;
+  background:rgba(255,250,240,.9);border-radius:14px;color:var(--ink)
+}
+.search:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(13,107,104,.08)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{
+  background:rgba(255,250,240,.86);border:1px solid var(--line);border-radius:18px;padding:20px;
+  transition:.2s;box-shadow:0 8px 25px rgba(44,49,39,.04)
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.icon{font-size:28px}.card h3{margin:10px 0 5px}.card p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+.category-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.command-box{
+  background:rgba(255,250,240,.92);border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  box-shadow:0 8px 30px rgba(44,49,39,.05)
+}
+.command-head{padding:19px 22px;background:linear-gradient(90deg,rgba(13,107,104,.08),rgba(184,134,43,.06));display:flex;justify-content:space-between;align-items:center}
+.command-head h3{margin:0;color:var(--teal2)}
+.command-list{padding:10px 16px 16px}
+.command{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 8px;border-bottom:1px dashed rgba(13,107,104,.14)
+}
+.command:last-child{border-bottom:0}
+code{
+  direction:rtl;display:inline-block;background:#edf4f1;color:#174c4b;border:1px solid rgba(13,107,104,.1);
+  padding:6px 10px;border-radius:9px;font-family:Vazirmatn,Tahoma,sans-serif;font-size:13px
+}
+.copy{
+  flex:none;border:1px solid var(--line);background:#fffaf0;color:var(--teal);border-radius:9px;
+  padding:6px 10px;cursor:pointer;font-size:12px
+}
+.copy:hover{background:#edf4f1}
+.empty{display:none;text-align:center;padding:30px;color:var(--muted)}
+.notice{
+  margin-top:25px;padding:16px 18px;border-right:4px solid var(--gold);
+  background:rgba(184,134,43,.08);border-radius:12px;color:#67552e;line-height:1.9
+}
+
+/* Footer */
+footer{margin-top:55px;background:#103f3e;color:#e8efe9;padding:42px 0 25px}
+.footer-grid{display:grid;grid-template-columns:1.3fr .7fr .7fr;gap:30px}
+footer h3{color:#f0d38a;margin-top:0}
+footer p,footer li{color:#c8d7d2;font-size:13px;line-height:2}
+footer ul{list-style:none;padding:0;margin:0}
+.footer-bottom{
+  margin-top:30px;
+  padding-top:20px;
+  border-top:1px solid rgba(255,255,255,.12);
+  text-align:center;
+  color:#a9bfba;
+  font-size:13px;
+  line-height:2;
+}
+.footer-bottom .poem{
+  font-size:15px;
+  color:#f0d38a;
+  font-weight:500;
+  letter-spacing:1px;
+  margin-bottom:6px;
+}
+.toast{
+  position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;
+  background:#173f3d;color:white;padding:11px 18px;border-radius:12px;z-index:100;transition:.25s
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* FAB */
+#fab {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 90;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  box-shadow: 0 6px 24px rgba(13, 107, 104, .4);
+  font-size: 32px;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+  display: grid;
+  place-items: center;
+}
+#fab:hover { transform: scale(1.06); box-shadow: 0 8px 32px rgba(13, 107, 104, .5); }
+#fab-menu {
+  position: fixed;
+  bottom: 110px;
+  right: 30px;
+  z-index: 89;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px) scale(.8);
+  transition: opacity .25s, transform .25s;
+}
+#fab-menu.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+.fab-item {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 16px rgba(0,0,0,.08);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  color: var(--teal);
+  transition: transform .15s;
+  text-decoration: none;
+  font-weight: 600;
+}
+.fab-item:hover { transform: scale(1.12); background: #f5f0e6; }
+.fab-item span { display: none; }
+.fab-label {
+  position: absolute;
+  right: 70px;
+  background: rgba(38,49,47,.85);
+  color: #fff;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+  font-weight: 500;
+  box-shadow: 0 2px 10px rgba(0,0,0,.1);
+}
+.fab-item-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* ===== Scroll Animation ===== */
+.scroll-fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.scroll-fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.scroll-fade.delay-1 { transition-delay: 0.1s; }
+.scroll-fade.delay-2 { transition-delay: 0.2s; }
+.scroll-fade.delay-3 { transition-delay: 0.3s; }
+.scroll-fade.delay-4 { transition-delay: 0.4s; }
+.scroll-fade.delay-5 { transition-delay: 0.5s; }
+
+@media(max-width:850px){
+  nav{display:none;position:absolute;top:74px;right:4%;left:4%;padding:10px;background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);flex-direction:column}
+  nav.open{display:flex}.menu{display:block}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:280px}.cards{grid-template-columns:1fr 1fr}.category-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}
+  #splash .text-line { font-size: 18px; }
+  #splash .avatar { width: 120px; height: 120px; }
+  .fab-label { font-size: 11px; padding: 3px 10px; right: 60px; }
+  .hero-features { font-size: 13px; padding: 8px 16px; }
+  .hero-art img { max-height:280px; border-radius:24px; }
+}
+@media(max-width:520px){
+  .hero{padding-top:45px}.cards{grid-template-columns:1fr}h1{font-size:44px}.section{padding:40px 0}
+  .section-head{align-items:stretch;flex-direction:column}.command{align-items:flex-start}.copy{margin-top:2px}
+  #fab { bottom: 20px; right: 20px; width: 56px; height: 56px; font-size: 28px; }
+  #fab-menu { bottom: 96px; right: 20px; }
+  .fab-item { width: 48px; height: 48px; font-size: 18px; }
+  .fab-label { font-size: 10px; padding: 2px 8px; right: 52px; }
+  #splash .text-line { font-size: 16px; }
+  #splash .avatar { width: 100px; height: 100px; }
+  .hero-features { font-size: 12px; padding: 6px 12px; gap: 6px; }
+  .hero-features .divider { font-size: 16px; }
+  .hero-art img { max-height:220px; border-radius:20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div id="splash">
+  <img class="avatar" id="splash-avatar" src="123.jpg" alt="پاسبان" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2290%22 fill=%22%230d6b68%22/%3E%3Ctext x=%2250%22 y=%22120%22 font-size=%2280%22 fill=%22%23fff%22%3E🛡%3C/text%3E%3C/svg%3E'">
+  <div class="text-line" id="splash-text">
+    <span id="typed-text"></span><span class="cursor"></span>
+  </div>
+</div>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#top">
+      <div class="logo">🛡️</div>
+      <span>پاسبان<small>مایهٔ آرامشِ گروه</small></span>
+    </a>
+    <button class="menu" aria-label="منو">☰</button>
+    <nav>
+      <a href="#guide">راهنما</a>
+      <a href="#commands">دستورات</a>
+      <a href="#locks">قفل‌ها</a>
+      <a href="#admin">مدیریت</a>
+      <a href="#about">درباره پاسبان</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge">✦ راهنمای رسمی مدیریت گروه</span>
+      <h1>پاسبان؛ <em>مایهٔ</em><br>آرامش گروه</h1>
+      <p>
+        راهنمای کامل دستورات ربات پاسبان؛ برای مدیریت ساده، سریع و حرفه‌ای گروه.
+        از قفل و سکوت گرفته تا فیلتر، یادگیری، زمان‌بندی و آمار.
+      </p>
+      
+      <div class="hero-features">
+        <span>⏰ ۲۴ ساعته</span>
+        <span class="divider">🛡️</span>
+        <span>💰 رایگان</span>
+        <span class="divider">⚡</span>
+        <span>پیشرفته</span>
+      </div>
+      
+      <div class="actions">
+        <a class="btn primary" href="#commands">مشاهده دستورات</a>
+        <a class="btn secondary" href="#locks">مشاهده قفل‌ها</a>
+      </div>
+    </div>
+    
+    <div class="hero-art">
+      <img src="1234.jpg" alt="پاسبان" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22350%22%3E%3Crect width=%22600%22 height=%22350%22 fill=%22%230d6b68%22/%3E%3Ctext x=%2220%22 y=%22180%22 font-size=%2230%22 fill=%22%23fff%22%3E🛡️ پاسبان - ۲۴ ساعته، رایگان، پیشرفته%3C/text%3E%3C/svg%3E'">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="guide">
+<div class="container">
+  <div class="section-head scroll-fade">
+    <div><h2>راهنمای سریع</h2><p>هر آنچه برای شروع کار با پاسبان لازم دارید.</p></div>
+    <input class="search" id="search" placeholder="جستجوی دستور، مثل «سکوت» یا «قفل لینک»..." />
+  </div>
+  <div class="cards">
+    <div class="card scroll-fade delay-1"><div class="icon">🛡️</div><h3>مدیریت گروه</h3><p>مدیریت ادمین‌ها، کاربران ویژه، سکوت، بن و انتقال مالکیت.</p></div>
+    <div class="card scroll-fade delay-2"><div class="icon">🔐</div><h3>امنیت و قفل‌ها</h3><p>کنترل عکس، ویدیو، لینک، فوروارد، اسپم، فایل و دیگر محتواها.</p></div>
+    <div class="card scroll-fade delay-3"><div class="icon">🧠</div><h3>هوشمندی و سرگرمی</h3><p>یادگیری پاسخ‌ها، جوک، بیو، چالش و امکانات سرگرمی.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="section" id="commands">
+<div class="container">
+  <div class="section-head scroll-fade"><div><h2>دستورات کامل</h2><p>روی «کپی» بزنید تا دستور در کلیپ‌بورد ذخیره شود.</p></div></div>
+  <div class="category-grid">
+
+    <div class="command-box scroll-fade delay-1" data-group>
+      <div class="command-head"><h3>📋 دستورات عمومی</h3><span>۱۲ مورد</span></div>
+      <div class="command-list">
+        <div class="command"><code>راهنما</code><button class="copy">کپی</button></div>
+        <div class="command"><code>راهنما ادمین</code><button class="copy">کپی</button></div>
+        <div class="command"><code>راهنما سکوت</code><button class="copy">کپی</button></div>
+        <div class="command"><code>راهنما ویژه</code><button class="copy">کپی</button></div>
+        <div class="command"><code>راهنما قفل</code><button class="copy">کپی</button></div>
+        <div class="command"><code>راهنما فیلتر</code><button class="copy">کپی</button></div>
+        <div class="command"><code>راهنما فیلتر نام</code><button class="copy">کپی</button></div>
+        <div class="command"><code>راهنما یادگیری</code><button class="copy">کپی</button></div>
+        <div class="command"><code>راهنما زمان</code><button class="copy">کپی</button></div>
+        <div class="command"><code>راهنما آمار</code><button class="copy">کپی</button></div>
+        <div class="command"><code>راهنما سرگرمی</code><button class="copy">کپی</button></div>
+        <div class="command"><code>وضعیت</code><button class="copy">کپی</button></div>
+      </div>
+    </div>
+
+    <div class="command-box scroll-fade delay-2" id="admin" data-group>
+      <div class="command-head"><h3>👑 مدیریت و ادمین</h3><span>۷ مورد</span></div>
+      <div class="command-list">
+        <div class="command"><code>ادمین کردن (ریپلای یا @یوزرنیم)</code><button class="copy">کپی</button></div>
+        <div class="command"><code>حذف ادمین (ریپلای یا @یوزرنیم)</code><button class="copy">کپی</button></div>
+        <div class="command"><code>لیست ادمین</code><button class="copy">کپی</button></div>
+        <div class="command"><code>بن (ریپلای)</code><button class="copy">کپی</button></div>
+        <div class="command"><code>حذف [تعداد]</code><button class="copy">کپی</button></div>
+        <div class="command"><code>پاکسازی تاریخچه</code><button class="copy">کپی</button></div>
+        <div class="command"><code>انتقال مالکیت [یوزرنیم]</code><button class="copy">کپی</button></div>
+      </div>
+    </div>
+
+    <div class="command-box scroll-fade delay-3" data-group>
+      <div class="command-head"><h3>⭐ کاربران ویژه</h3><span>۳ مورد</span></div>
+      <div class="command-list">
+        <div class="command"><code>تنظیم ویژه (ریپلای یا @یوزرنیم)</code><button class="copy">کپی</button></div>
+        <div class="command"><code>حذف ویژه (ریپلای یا @یوزرنیم)</code><button class="copy">کپی</button></div>
+        <div class="command"><code>لیست ویژه</code><button class="copy">کپی</button></div>
+      </div>
+    </div>
+
+    <div class="command-box scroll-fade delay-4" data-group>
+      <div class="command-head"><h3>🤫 سکوت</h3><span>۵ مورد</span></div>
+      <div class="command-list">
+        <div class="command"><code>سکوت (ریپلای)</code><button class="copy">کپی</button></div>
+        <div class="command"><code>سکوت 5 (ریپلای)</code><button class="copy">کپی</button></div>
+        <div class="command"><code>حذف سکوت (ریپلای)</code><button class="copy">کپی</button></div>
+        <div class="command"><code>لیست سکوت</code><button class="copy">کپی</button></div>
+        <div class="command"><code>پاکسازی لیست سکوت</code><button class="copy">کپی</button></div>
+      </div>
+    </div>
+
+    <div class="command-box scroll-fade delay-5" data-group>
+      <div class="command-head"><h3>🚫 فیلتر</h3><span>۸ مورد</span></div>
+      <div class="command-list">
+        <div class="command"><code>فیلتر [کلمه]</code><button class="copy">کپی</button></div>
+        <div class="command"><code>حذف فیلتر [کلمه]</code><button class="copy">کپی</button></div>
+        <div class="command"><code>لیست فیلتر</code><button class="copy">کپی</button></div>
+        <div class="command"><code>پاکسازی فیلتر</code><button class="copy">کپی</button></div>
+        <div class="command"><code>فیلتر نام [کلمه]</code><button class="copy">کپی</button></div>
+        <div class="command"><code>حذف فیلتر نام [کلمه]</code><button class="copy">کپی</button></div>
+        <div class="command"><code>لیست فیلتر نام</code><button class="copy">کپی</button></div>
+        <div class="command"><code>پاکسازی فیلتر نام</code><button class="copy">کپی</button></div>
+      </div>
+    </div>
+
+    <div class="command-box scroll-fade delay-1" data-group>
+      <div class="command-head"><h3>🧠 یادگیری</h3><span>۶ مورد</span></div>
+      <div class="command-list">
+        <div class="command"><code>یادگیری [کلمه] = [پاسخ]</code><button class="copy">کپی</button></div>
+        <div class="command"><code>یادگیری [کلمه] (ریپلای)</code><button class="copy">کپی</button></div>
+        <div class="command"><code>یاد بگیر [کلمه] | [پاسخ۱] - [پاسخ۲]</code><button class="copy">کپی</button></div>
+        <div class="command"><code>حذف یادگیری [کلمه]</code><button class="copy">کپی</button></div>
+        <div class="command"><code>لیست یادگیری</code><button class="copy">کپی</button></div>
+        <div class="command"><code>پاکسازی یادگیری</code><button class="copy">کپی</button></div>
+      </div>
+    </div>
+
+    <div class="command-box scroll-fade delay-2" data-group>
+      <div class="command-head"><h3>⏰ زمان‌بندی</h3><span>۲ مورد</span></div>
+      <div class="command-list">
+        <div class="command"><code>قفل گروه [ساعت:دقیقه] تا [ساعت:دقیقه]</code><button class="copy">کپی</button></div>
+        <div class="command"><code>لغو زمان‌بندی قفل گروه</code><button class="copy">کپی</button></div>
+      </div>
+    </div>
+
+    <div class="command-box scroll-fade delay-3" data-group>
+      <div class="command-head"><h3>📊 آمار و امکانات</h3><span>۸ مورد</span></div>
+      <div class="command-list">
+        <div class="command"><code>ربات</code><button class="copy">کپی</button></div>
+        <div class="command"><code>آمار گروه</code><button class="copy">کپی</button></div>
+        <div class="command"><code>آمارم</code><button class="copy">کپی</button></div>
+        <div class="command"><code>آمارش (ریپلای)</code><button class="copy">کپی</button></div>
+        <div class="command"><code>آمار خودکار گروه روشن</code><button class="copy">کپی</button></div>
+        <div class="command"><code>آمار خودکار گروه خاموش</code><button class="copy">کپی</button></div>
+        <div class="command"><code>حذف پیاماش (ریپلای)</code><button class="copy">کپی</button></div>
+        <div class="command"><code>پین (ریپلای)</code><button class="copy">کپی</button></div>
+      </div>
+    </div>
+
+    <div class="command-box scroll-fade delay-4" data-group>
+      <div class="command-head"><h3>🎮 سرگرمی</h3><span>۳ مورد</span></div>
+      <div class="command-list">
+        <div class="command"><code>جوک</code><button class="copy">کپی</button></div>
+        <div class="command"><code>بیو</code><button class="copy">کپی</button></div>
+        <div class="command"><code>چالش</code><button class="copy">کپی</button></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="notice scroll-fade">💡 <b>نکته:</b> هر جا عبارت «ریپلای» نوشته شده، دستور را روی پیام کاربر موردنظر ارسال کنید. برای دستورهای دارای <b>@یوزرنیم</b> می‌توانید نام کاربری فرد را وارد کنید.</div>
+</div>
+</section>
+
+<section class="section" id="locks">
+<div class="container">
+  <div class="section-head scroll-fade"><div><h2>🔐 قفل‌های پاسبان</h2><p>کنترل دقیق محتوای ارسالی در گروه.</p></div></div>
+  <div class="category-grid">
+    <div class="command-box scroll-fade delay-1" data-group><div class="command-head"><h3>رسانه و محتوا</h3><span>۱۳ قفل</span></div><div class="command-list">
+      <div class="command"><code>قفل عکس</code><button class="copy">کپی</button></div><div class="command"><code>قفل ویدیو</code><button class="copy">کپی</button></div>
+      <div class="command"><code>قفل گیف</code><button class="copy">کپی</button></div><div class="command"><code>قفل صدا</code><button class="copy">کپی</button></div>
+      <div class="command"><code>قفل ویس</code><button class="copy">کپی</button></div><div class="command"><code>قفل آهنگ</code><button class="copy">کپی</button></div>
+      <div class="command"><code>قفل فایل</code><button class="copy">کپی</button></div><div class="command"><code>قفل استیکر</code><button class="copy">کپی</button></div>
+      <div class="command"><code>قفل متن</code><button class="copy">کپی</button></div><div class="command"><code>قفل ایموجی</code><button class="copy">کپی</button></div>
+      <div class="command"><code>قفل نظرسنجی</code><button class="copy">کپی</button></div><div class="command"><code>قفل لوکیشن</code><button class="copy">کپی</button></div>
+      <div class="command"><code>قفل مخاطب</code><button class="copy">کپی</button></div>
+    </div></div>
+    <div class="command-box scroll-fade delay-2" data-group><div class="command-head"><h3>امنیت و تعامل</h3><span>۱۳ قفل</span></div><div class="command-list">
+      <div class="command"><code>قفل لینک</code><button class="copy">کپی</button></div><div class="command"><code>قفل فوروارد</code><button class="copy">کپی</button></div>
+      <div class="command"><code>قفل اسپم</code><button class="copy">کپی</button></div><div class="command"><code>قفل تکرار</code><button class="copy">کپی</button></div>
+      <div class="command"><code>قفل کدهنگی</code><button class="copy">کپی</button></div><div class="command"><code>قفل هایپرلینک</code><button class="copy">کپی</button></div>
+      <div class="command"><code>قفل فحش</code><button class="copy">کپی</button></div><div class="command"><code>قفل گروه</code><button class="copy">کپی</button></div>
+      <div class="command"><code>قفل منشن</code><button class="copy">کپی</button></div><div class="command"><code>قفل ریپلای</code><button class="copy">کپی</button></div>
+      <div class="command"><code>قفل ویرایش</code><button class="copy">کپی</button></div>
+    </div></div>
+  </div>
+  <div class="notice scroll-fade">🔓 برای باز کردن هر قفل، کافی است «قفل» را با «بازکردن» جایگزین کنید؛ مثال: <b>بازکردن لینک</b>.</div>
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="container">
+  <div class="section-head scroll-fade"><div><h2>پاسبان چیست؟</h2><p>مدیریت گروه، پیشرفته، رایگان</p></div></div>
+  <div class="card scroll-fade" style="padding:28px">
+    <p style="font-size:15px;line-height:2.2;color:var(--muted);margin:0">
+      <b style="color:var(--teal)">پاسبان</b> یک ربات مدیریت گروه با تمرکز بر نظم، امنیت و مدیریت آسان است.
+      هدف پاسبان این است که مدیر گروه بدون درگیری با ده‌ها تنظیمات پیچیده، با چند دستور فارسی
+      گروه خود را مدیریت کند. این راهنما مرجع دستورات و امکانات پاسبان است.
+    </p>
+  </div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+  <div class="footer-grid">
+    <div><h3>🛡️ پاسبان</h3><p>مایهٔ آرامشِ گروه؛ ساده، قدرتمند.</p></div>
+    <div><h3>دسترسی سریع</h3><ul><li><a href="#commands">دستورات</a></li><li><a href="#locks">قفل‌ها</a></li><li><a href="#admin">مدیریت</a></li></ul></div>
+    <div><h3>راهنما</h3><ul><li>راهنمای عمومی</li><li>راهنمای ادمین</li><li>راهنمای مدیریت</li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="poem">پاسبانِ خرد باش تا رهی</div>
+    <div class="poem">که خرد پاسبانِ جان توست</div>
+    <div style="margin-top:12px;font-size:11px;color:#8aa69f;">© ۱۴۰۵ پاسبان — ساخته شده برای مدیریت بهتر گروه‌ها</div>
+  </div>
+</div>
+</footer>
+
+<div class="toast" id="toast">دستور کپی شد ✓</div>
+
+<button id="fab" aria-label="منوی پاسبان">🛡️</button>
+<div id="fab-menu">
+  <div class="fab-item-wrap">
+    <a class="fab-item" href="https://splus.ir/Madar_Pasban" target="_blank" rel="noopener noreferrer">🤖<span>فعال‌سازی</span></a>
+    <span class="fab-label">فعال‌سازی ربات</span>
+  </div>
+  <div class="fab-item-wrap">
+    <a class="fab-item" href="https://splus.ir/Pasban_Group" target="_blank" rel="noopener noreferrer">📢<span>کانال</span></a>
+    <span class="fab-label">کانال ما</span>
+  </div>
+  <div class="fab-item-wrap">
+    <a class="fab-item" href="https://splus.ir/mle_9393" target="_blank" rel="noopener noreferrer">💬<span>پشتیبانی</span></a>
+    <span class="fab-label">پشتیبانی</span>
+  </div>
+</div>
+
+<script>
+// ===== Splash Screen =====
+(function() {
+  const splash = document.getElementById('splash');
+  const avatar = document.getElementById('splash-avatar');
+  const typed = document.getElementById('typed-text');
+  const fullText = 'پاسبان، مایهٔ آرامشِ گروه | ۲۴ ساعته • رایگان • پیشرفته';
+  let index = 0;
+
+  if (sessionStorage.getItem('splashShown')) {
+    splash.style.display = 'none';
+    return;
+  }
+
+  function typeNext() {
+    if (index < fullText.length) {
+      typed.textContent += fullText.charAt(index);
+      index++;
+      setTimeout(typeNext, 70);
+    } else {
+      setTimeout(() => {
+        avatar.classList.add('zoom');
+        setTimeout(() => {
+          splash.classList.add('hide');
+          setTimeout(() => {
+            splash.style.display = 'none';
+          }, 700);
+        }, 800);
+      }, 1000);
+    }
+  }
+
+  setTimeout(typeNext, 400);
+  sessionStorage.setItem('splashShown', 'true');
+})();
+
+// ===== Scroll Animation =====
+document.addEventListener('DOMContentLoaded', () => {
+  const fadeEls = document.querySelectorAll('.scroll-fade');
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: '0px 0px -20px 0px'
+  });
+
+  fadeEls.forEach(el => observer.observe(el));
+});
+
+// ===== بقیه اسکریپت‌ها =====
+const menu=document.querySelector('.menu'), nav=document.querySelector('nav');
+menu.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+const toast=document.getElementById('toast');
+document.querySelectorAll('.copy').forEach(btn=>{
+  btn.addEventListener('click',async()=>{
+    const text=btn.parentElement.querySelector('code').innerText;
+    try{await navigator.clipboard.writeText(text)}
+    catch(e){
+      const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+      ta.select();document.execCommand('copy');ta.remove();
+    }
+    toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1500);
+  });
+});
+
+const search=document.getElementById('search');
+search.addEventListener('input',()=>{
+  const q=search.value.trim().toLowerCase();
+  document.querySelectorAll('[data-group]').forEach(group=>{
+    let visible=0;
+    group.querySelectorAll('.command').forEach(row=>{
+      const ok=!q || row.innerText.toLowerCase().includes(q);
+      row.style.display=ok?'flex':'none'; if(ok)visible++;
+    });
+    group.style.display=visible?'block':'none';
+  });
+});
+
+const fab = document.getElementById('fab');
+const fabMenu = document.getElementById('fab-menu');
+fab.addEventListener('click', (e) => {
+  e.stopPropagation();
+  fabMenu.classList.toggle('open');
+});
+document.addEventListener('click', (e) => {
+  if (!fab.contains(e.target) && !fabMenu.contains(e.target)) {
+    fabMenu.classList.remove('open');
+  }
+});
+</script>
+</body>
+  </html>
